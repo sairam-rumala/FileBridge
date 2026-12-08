@@ -1,0 +1,53 @@
+FILEBRIDGE — COMPLETE UPDATED SOURCE FOLDER
+10 November 2026
+
+This folder already contains the complete source with today's Ethernet / Wi-Fi /
+Hotspot update integrated. No manual replacement of individual files is needed.
+
+Extract the ZIP, then open a terminal inside FileBridge (beside main.py).
+
+RUN FROM SOURCE
+python -m pip install -r requirements.txt
+python -m pytest -q
+python main.py
+
+BUILD THE WINDOWS APPLICATION (ON WINDOWS)
+python -m pytest -q
+python -m PyInstaller --clean --noconfirm packaging/LANShare_onedir.spec
+
+Or use the existing build script in PowerShell:
+.\packaging\build.ps1 -Mode Folder
+
+Run dist/FileBridge/FileBridge.exe. Distribute the complete dist/FileBridge folder,
+including _internal, to each computer. The script also creates a distribution ZIP.
+
+TODAY'S CHANGES ONLY
+- Ethernet / Wi-Fi-Hotspot tabs inside the existing Local sharing device panel.
+- Local adapter selection and the correct remote address for that connection.
+- Windows hotspot/Wi-Fi setup shortcuts and collapsible instructions.
+- Preserve selected files and existing transfers while switching tabs.
+- Overview counts all discovered peers, independent of selected tab.
+- Correct FileBridge output paths in the build script.
+- Connection-mode tests and source-bound real TLS transfer regression coverage.
+
+Browser sharing, QR/tree, templates/GIF, file picker, transfer queue, notifications,
+history, settings and assets are unchanged from the latest uploaded source.
+The original README.md / START_HERE.md / historical audit reports are retained
+unchanged. This UPDATE_NOTES folder describes the new package.
+
+The old generated build/dist files and caches from the input were excluded.
+They contain the old application; this ZIP is complete source, not a rebuilt EXE.
+Your original ZIP is unchanged. User settings/identity/history paths are unchanged.
+
+53 tests passed in Linux/Python 3.12 (two dependency deprecation warnings).
+Windows hardware/hotspot and two-computer tests still need to be performed.
+On Windows the existing symlink test requires symlink privileges/Developer Mode
+if it reports WinError 1314. No unrelated test behavior was changed.
+
+USAGE
+Choose Ethernet or Wi-Fi / Hotspot in Local sharing, choose the connected local
+adapter, refresh devices, select a receiver and send files as before.
+For disconnected networks, create/join the same hotspot in Windows first.
+Hotspot controls open Windows Settings; they do not automatically enable it.
+Browser sharing remains available. Both PCs need FileBridge running for direct
+app-to-app discovery and transfers.

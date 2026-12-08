@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Your files · FileBridge</title>
+<style>
+:root{color-scheme:light;--ink:#185753;--teal:#168f88;--paper:#eff8f7;--line:#a4dcd6;--gold:#ffd23f}
+html{scrollbar-color:var(--teal) var(--paper);scrollbar-width:auto}::-webkit-scrollbar{width:12px;height:12px}::-webkit-scrollbar-track{background:var(--paper)}::-webkit-scrollbar-thumb{background:var(--teal);border:2px solid var(--paper);border-radius:8px}::-webkit-scrollbar-thumb:hover{background:var(--ink)}@media(forced-colors:active){html{scrollbar-color:auto}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;padding:24px}
+main{max-width:480px;margin:8vh auto;background:white;border:1px solid var(--line);border-radius:20px;padding:28px}
+h1{font-size:28px;line-height:1.2}
+button,a.action{display:inline-block;font:inherit;font-weight:700;padding:12px 18px;border:1px solid var(--teal);border-radius:24px;background:var(--gold);color:var(--ink);cursor:pointer;text-decoration:none;min-height:48px}
+button:hover,a.action:hover{filter:brightness(.96)}button:active,a.action:active{filter:brightness(.9)}button:disabled{opacity:.6;cursor:wait}button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.muted{font-size:14px}#status{min-height:3em}#offer{padding:16px;background:var(--paper);border-radius:12px}[hidden]{display:none!important}
+</style></head><body><main><strong>FileBridge</strong><h1>Your files</h1>
+<p>Receive files from your computer over the same Wi-Fi or hotspot.</p>
+<p id="status" role="status" aria-live="polite">Connecting to your computer…</p>
+<section id="offer" hidden aria-label="Files ready"><strong>Your files are ready</strong><p>Tap Download files to choose where your browser saves them.</p><a class="action" id="download">Download files</a><p><a id="details">View file list</a></p></section>
+<p class="muted">Keep this page open and your screen awake. This local HTTP connection is unencrypted; use a trusted network.</p>
+<button id="retry" type="button" hidden disabled>Check connection</button></main>
+<script>
+const status=document.querySelector('#status'),offer=document.querySelector('#offer'),retry=document.querySelector('#retry');
+let session=null,timer=null,polling=false,joining=false;
+async function request(url,options){const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),8000);try{const response=await fetch(url,{cache:'no-store',...options,signal:controller.signal});const data=await response.json();if(!response.ok){const error=new Error(data.detail||'Connection failed');error.status=response.status;throw error;}return data;}finally{clearTimeout(timeout);}}
+function deviceName(){const agent=navigator.userAgent||'';if(/iPad/i.test(agent)||(/Macintosh/i.test(agent)&&navigator.maxTouchPoints>1))return 'iPad';if(/iPhone/i.test(agent))return 'iPhone';if(/Android/i.test(agent))return /Mobile/i.test(agent)?'Android phone':'Android tablet';return 'Browser device';}
+async function connect(){if(joining||session)return;joining=true;retry.hidden=true;status.textContent='Connecting to your computer…';try{session=await request(location.pathname+'/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:deviceName()})});await poll();}catch(error){status.textContent='Could not connect. '+error.message;retry.hidden=false;retry.disabled=false;}finally{joining=false;}}
+async function poll(){if(!session||polling)return;clearTimeout(timer);polling=true;try{const data=await request('/nearby-client/'+session.id+'/poll',{method:'POST',headers:{Authorization:'Bearer '+session.key}});retry.hidden=true;status.textContent=data.busy?'The computer is preparing your files…':data.offer?'Your files are ready to download.':'Waiting for files. Select this device on the computer and click Send.';offer.hidden=!data.offer;if(data.offer){document.querySelector('#download').href=data.offer.download;document.querySelector('#details').href=data.offer.url;}timer=setTimeout(poll,3000);}catch(error){offer.hidden=true;const expired=[401,403,410].includes(error.status);status.textContent=expired?'Connection ended. Scan a new QR code to reconnect.':"Connection lost. Keep both devices on the same network. Retrying automatically…";retry.hidden=expired;retry.disabled=expired;if(!expired)timer=setTimeout(poll,3000);}finally{polling=false;}}
+retry.addEventListener('click',()=>{retry.disabled=true;return session?poll():connect();});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session)poll();});
+window.addEventListener('pagehide',event=>{if(session&&!event.persisted)fetch('/nearby-client/'+session.id+'/leave',{method:'POST',headers:{Authorization:'Bearer '+session.key},keepalive:true}).catch(()=>{});});
+document.querySelector('#download').addEventListener('click',()=>{status.textContent='Download requested. Check your browser’s downloads for progress and completion.';});
+connect();
+</script></body></html>

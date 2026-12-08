@@ -1,0 +1,11 @@
+{
+  "profile": "product-admin",
+  "sourceRoots": ["ui", "browser_share/templates"],
+  "locale": "en",
+  "canonicalMap": "UX-CONTRACT.md",
+  "requiredCapabilities": ["Select/Listbox", "Scrollbar"],
+  "ownership": {"Select/Listbox": "authored"},
+  "requiredCommands": ["unit"],
+  "commands": {"unit": ".venv/Scripts/python.exe -m pytest -q"},
+  "evidence": {"failurePaths": "tests/test_browser_recovery.py", "interaction": "tests/test_browser_sharing_ui.py"}
+}

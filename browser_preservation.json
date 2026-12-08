@@ -1,0 +1,16 @@
+{
+  "ui/share_link_dialog.py": "7e15857d8fa7a23975e01846404726da551bbd8e35a310331c456598b95114e4",
+  "ui/animated_qr.py": "d0a04b2fd2c2dd073201916be195339ce4c59304431124edcd7a0907491fd25e",
+  "ui/file_picker.py": "bcf5111596751cb1276ef85c817f8e184da7d559a19ee16d59478a1263c8c725",
+  "ui/smooth_network_combo.py": "3ec07ca486ccaa31062379fa97f649b457db133ff6b6ca24e6104b1938a4b17a",
+  "assets/styles.qss": "4dc333b7df6e16667e93cd1a05de34be193a06cbb23fd587cf568065bce82a56",
+  "browser_share/server.py": "6c2bd3959e5ac3a359b1917f595234060bc5b076bb61c29c30f5e6ff1a9a48a7",
+  "browser_share/qr_codes.py": "ad31a4df0f7ec0ec73cc76525ecb7fb97f158253b68324185e4ec7e383df8f33",
+  "browser_share/tokens.py": "28a7c205281fa34bd67754608ee294c98203cdd860e9756b66f77eeb14e877f6",
+  "browser_share/templates/receive.html": "a6f1d355dc2820b7c3dd9e21b5300d58ba0853ee64cd62fe58f2e9b0f9ca94be",
+  "platform_windows/network_access.py": "fda4cb60cc6063cfaece37f62fa502c6123536459a5eeebb75048fe17d4d3f6b",
+  "core/transfer_manager.py": "ce79832ed1dd28c8e50357f600c2aee96ba5af83049ff9d6c457a5077f367b76",
+  "core/receiver.py": "cc92aa57b94f080063bf1b09bb295aaa8c0f2a40fa42d45e453f3cf5a01f5de0",
+  "core/protocol.py": "ca554b6b1c139fbff4e043e8397c0ceb2a85a4d0a45106c8ab34c8f71ab21abe",
+  "core/security.py": "a61faeecaec42832fb93f0ae24c97cad45560cc9d22fc98036819c65779b1b79"
+}

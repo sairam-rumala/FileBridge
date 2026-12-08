@@ -1,0 +1,1 @@
+"""LANShare core components."""

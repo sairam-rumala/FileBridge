@@ -1,0 +1,9 @@
+{
+  "automated_tests": 42,
+  "failed": 0,
+  "environment": "Linux / Python 3.12 / offscreen PySide6",
+  "real_tls_and_receiver_popup": true,
+  "windows_exe_built": false,
+  "windows_hardware_verified": false,
+  "browser_related_files_unchanged": true
+}

@@ -1,0 +1,94 @@
+FILEBRIDGE — CURRENT PROJECT CONTEXT
+Reviewed: 10 November 2026
+
+AUTHORITATIVE INPUT
+LANShare_Corrected_Source(1).zip, source under LANShare_Corrected_Source/LANShare/.
+Archive: 484 entries, 296,153,873 expanded bytes. Source/resources reviewed separately
+from generated build/, dist/, caches. Those generated files are not source changes.
+The original uploaded ZIP has not been modified.
+
+PRODUCT AND CURRENT FEATURES
+Windows/PySide6 application, branded FileBridge; old internal LANShare names are
+intentional compatibility details. Six sidebar pages: Overview, Local sharing,
+Transfers, Browser sharing, History, Settings.
+Local sharing: nearby device discovery, manual IP, file/folder picking, explicit
+certificate trust, receiver approval, TLS transfers, progress, cancellation,
+receipt actions and completion notifications. Transfers and incoming requests
+share one page. History includes the current existing history UI.
+Browser sharing: adapter selector, blue animated tree/QR toggle, link creation
+feedback, copy/stop actions, expiring HTTP download page with the user's GIF.
+Sidebar uses assets/filebridge_logo.png; packaged application uses assets/app.ico.
+
+APPROVED NEXT CHANGE
+Within Local sharing's existing device panel, add Ethernet and Wi-Fi / Hotspot
+tabs. Keep the same selected files, Send button, transfer queue, history and
+Browser sharing. No extra sidebar page. Wi-Fi is another local network transport;
+it does not automatically bridge disconnected networks or implement Wi-Fi Direct.
+
+FINDINGS IN THE INPUT
+1. Discovery already listens/advertises on multiple connected IPv4 adapters,
+   but resolves each remote computer to only one address. This can choose the
+   wrong address when Ethernet and Wi-Fi are both connected.
+2. Outgoing transfers do not explicitly bind the selected local source address.
+3. packaging/build.ps1 checks old dist/LANShare paths while the specs produce
+   FileBridge. This can incorrectly fail packaging after a successful build.
+4. Existing AUDIT_REPORT.md and validation.json are historical reports. This
+   review does not treat their claims as current verification.
+
+DELIVERED IMPLEMENTATION
+ui/devices_panel.py: two mode tabs, per-mode local adapter selector and receiver
+list, remembered adapter selections, scoped manual IP, selection revalidation,
+refresh feedback and collapsible Windows hotspot guidance. Setup buttons open
+Windows Settings only; the user enables/joins a hotspot there.
+core/discovery.py: retain every advertised remote IPv4 address; classify adapter
+kind; retain recognized hotspot virtual adapters while preferring physical over
+WSL/VM adapters; choose receiver address on selected adapter's subnet. Manual
+private IP can use an existing OS route beyond that subnet.
+core/transfer_manager.py: bind outgoing TCP connection to selected source IP
+before the existing TLS/approval/transfer sequence.
+ui/main_window.py: Overview counts all registered peers, independently of the
+selected connection tab. Main application structure and pages are preserved.
+packaging/build.ps1: use actual FileBridge EXE/folder/ZIP output paths.
+Tests: new connection-mode regressions plus real TLS transfers with source binding.
+
+PRESERVED AREAS
+Browser sharing source/templates, blue tree/QR, existing browser spinner,
+FilePicker, transfer queue, transfer notifications, history view, settings,
+assets and wire protocol are byte-for-byte unchanged from the input.
+No new runtime helper module or dependency. No automatic firewall or network
+profile changes, no hotspot password storage. Existing Fix LAN access remains.
+Do not delete ui/share_creation_feedback.py merely because it is currently unused.
+
+COMPATIBILITY DETAILS TO RETAIN
+Discovery service: _lanshare._tcp.local.; protocol version 1.
+Direct transfer port: 48732; browser sharing port: 48733.
+Identity/settings/trust/history root remains %LOCALAPPDATA%/LANShare.
+BUILD_ID remains 2026.11.03-lan-fix1; no release number invented for this update.
+Both packaging specs already name their outputs FileBridge; specs unchanged.
+
+VALIDATION
+Original baseline: 42 tests passed, two upstream deprecation warnings.
+Updated: see SOURCE_REVIEW.json and README_UPDATE.txt for final test result.
+Offscreen native Qt UI rendered at 1280x820 and 1080x700. Tabs route a dual-address
+mock receiver to the correct subnet; file picker and queue objects are retained.
+Expanded help uses the existing page scrolling at smaller heights. The existing
+minimum-width layout also scrolls horizontally at 1080 pixels in this Linux render.
+No Windows EXE, physical Wi-Fi/hotspot, real mDNS across PCs, or Windows firewall
+behavior was executed here. Windows settings URIs were checked in Microsoft docs;
+button calls were tested with mocks. TLS tests use local loopback sockets.
+
+LIMITS AND NEXT HARDWARE TEST
+Both devices need FileBridge running and a reachable connection. For two isolated
+networks, join the same Wi-Fi or create/join a hotspot first. A matching Wi-Fi
+name alone cannot bypass guest/client isolation. Adapter names may be localized;
+unknown virtual hotspot names may need classification adjustment after Windows
+testing. Windows hardware/driver/policy decides whether hotspot creation works.
+Source binding selects the sender IP; Windows still determines routing.
+Test the updated build on both machines with Ethernet, shared Wi-Fi, then hotspot.
+Also test both connected simultaneously, disconnection, manual IP, and receipts.
+
+FOR FUTURE CONTINUITY
+Use this ZIP's source and this context as the baseline; request the newest actual
+files before further full-file replacements if the user edits them. Preserve
+Browser sharing unless explicitly asked. Do not claim this context is permanent
+assistant memory; keep this note with the project and provide it in future chats.

@@ -1,0 +1,11 @@
+"""Bounded protocol and service configuration."""
+
+VERSION = 1
+PORT = 48732
+BROWSER_PORT = 48733
+CHUNK_SIZE = 256 * 1024
+MAX_METADATA = 1024 * 1024
+MAX_FILES = 4096
+TIMEOUT = 180
+
+BUILD_ID = "2026.11.03-lan-fix1"
