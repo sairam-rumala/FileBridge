@@ -63,16 +63,23 @@ py -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-## Test and build
+## Build from dist
 
-Run the test suite:
+A pre-built Windows distribution is already available under `dist/FileBridge/`.
+It contains `FileBridge.exe` and the required `_internal` runtime folder.
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-```
+1. Extract the **entire** `dist/FileBridge` folder to any location.
+2. Run `FileBridge.exe` inside it. Keep the adjacent `_internal` folder with
+   the executable — do not separate them.
+3. The receiving computer does not need Python installed.
 
-To build the Windows folder distribution, activate the virtual environment and
-run the project build script. The script runs the tests before packaging:
+> Do not distribute files from `build/`. That folder contains build intermediates,
+> not the shippable distribution.
+
+## Build the Windows distribution yourself
+
+To rebuild from source, activate the virtual environment and run the project
+build script. The script runs the tests before packaging:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -82,11 +89,28 @@ run the project build script. The script runs the tests before packaging:
 The distributable ZIP is created at
 `dist/FileBridge-Windows-Folder.zip`. Extract the **entire** `dist/FileBridge`
 folder and run `FileBridge.exe` inside it; keep the adjacent `_internal` folder
-with the executable. The receiving computer does not need Python installed.
-Do not distribute files from `build/`.
+with the executable. Do not distribute files from `build/`.
 
 For a single-file executable, run `.\packaging\build.ps1 -Mode SingleFile`
 instead. It starts more slowly than the folder build.
+
+## Test and build
+
+Run the test suite:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+## Screenshots
+
+<p align="center">
+  <img src="assets/screenshots/main-window.png" alt="FileBridge main window" width="600">
+</p>
+
+<p align="center">
+  <em>FileBridge desktop application — Local sharing and Browser sharing panels.</em>
+</p>
 
 ## Network and security
 
